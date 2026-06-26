@@ -15,14 +15,14 @@ createRoot(document.getElementById('root')).render(
           position="top-right"
           toastOptions={{
             style: {
-              background: '#1a1a1a',
-              color: '#F5F0E8',
-              border: '1px solid rgba(255,255,255,0.07)',
+              background: '#181C2A',
+              color: '#EEEDF5',
+              border: '1px solid rgba(255,255,255,0.06)',
               fontFamily: 'Inter, sans-serif',
               fontSize: '0.85rem',
             },
-            success: { iconTheme: { primary: '#C9A84C', secondary: '#0a0a0a' } },
-            error: { iconTheme: { primary: '#fc8181', secondary: '#0a0a0a' } },
+            success: { iconTheme: { primary: '#FF6B35', secondary: '#06080E' } },
+            error: { iconTheme: { primary: '#fc8181', secondary: '#06080E' } },
           }}
         />
       </AuthProvider>

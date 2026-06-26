@@ -4,56 +4,14 @@ import { useProjects } from '../hooks/useProjects';
 import { useCategories } from '../hooks/useCategories';
 import { FiExternalLink } from 'react-icons/fi';
 
-const PLACEHOLDERS = [
-  {
-    id: 'p1', title: 'Into the Dark', category: 'Short Film',
-    year: '2024', link: '#',
-    thumbnail: 'https://images.unsplash.com/photo-1500462918059-b1a0cb512f1d?w=600&q=80',
-    visible: true,
-  },
-  {
-    id: 'p2', title: 'Neon Harvest', category: 'Commercial',
-    year: '2024', link: '#',
-    thumbnail: 'https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=600&q=80',
-    visible: true,
-  },
-  {
-    id: 'p3', title: 'Whisper', category: 'Horror',
-    year: '2023', link: '#',
-    thumbnail: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80',
-    visible: true,
-  },
-  {
-    id: 'p4', title: 'Golden Hour', category: 'Color Grading',
-    year: '2023', link: '#',
-    thumbnail: 'https://images.unsplash.com/photo-1534067783941-51c9c23ecefd?w=600&q=80',
-    visible: true,
-  },
-  {
-    id: 'p5', title: 'Echoes', category: 'Short Film',
-    year: '2022', link: '#',
-    thumbnail: 'https://images.unsplash.com/photo-1542204165-65bf26472b9b?w=600&q=80',
-    visible: true,
-  },
-  {
-    id: 'p6', title: 'Urban Pulse', category: 'Commercial',
-    year: '2022', link: '#',
-    thumbnail: 'https://images.unsplash.com/photo-1519669556878-63bdad8a1a49?w=600&q=80',
-    visible: true,
-  },
-];
-
 export default function Portfolio() {
   const { projects, loading } = useProjects();
   const { categories } = useCategories();
   const [activeFilter, setActiveFilter] = useState('All');
 
-  const displayProjects = projects.length > 0 ? projects.filter((p) => p.visible) : PLACEHOLDERS;
+  const displayProjects = projects.filter((p) => p.visible);
 
-  const allCategoryLabels = ['All', ...categories.map((c) => c.label)];
-  const filterLabels = allCategoryLabels.length > 1
-    ? allCategoryLabels
-    : ['All', 'Short Film', 'Horror', 'Commercial', 'Color Grading'];
+  const filterLabels = ['All', ...categories.map((c) => c.label)];
 
   const filtered = activeFilter === 'All'
     ? displayProjects

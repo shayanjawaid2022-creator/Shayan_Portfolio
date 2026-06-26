@@ -60,7 +60,8 @@ export default function Contact() {
       setForm({ name: '', email: '', projectType: '', message: '' });
     } catch (err) {
       console.error(err);
-      toast.error('Failed to send. Please email me directly.');
+      const fallback = settings?.email || 'shayan@example.com';
+      toast.error(`Failed to send. Email me at ${fallback}`, { duration: 5000 });
     } finally {
       setSending(false);
     }

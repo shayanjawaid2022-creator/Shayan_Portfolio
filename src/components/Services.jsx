@@ -10,33 +10,10 @@ const ICON_MAP = {
   video: FiVideo, star: FiStar, edit: FiEdit, award: FiAward, film: FiFilm,
 };
 
-const PLACEHOLDER_SERVICES = [
-  {
-    id: 's1', icon: 'camera', name: 'Cinematography',
-    description: 'Breathtaking visuals captured with precision — from handheld intimacy to sweeping aerial shots.',
-    tags: ['4K', 'ARRI', 'Sony'],
-  },
-  {
-    id: 's2', icon: 'sliders', name: 'Color Grading',
-    description: 'Cinematic color science that transforms raw footage into emotionally resonant imagery.',
-    tags: ['DaVinci', 'LUT', 'HDR'],
-  },
-  {
-    id: 's3', icon: 'scissors', name: 'Video Editing',
-    description: 'Seamless storytelling through precise cuts, pacing, and rhythm that keep audiences engaged.',
-    tags: ['Premiere', 'Resolve', 'FCPX'],
-  },
-  {
-    id: 's4', icon: 'film', name: 'Direction',
-    description: 'Full creative direction from pre-production through final delivery — your vision, my craft.',
-    tags: ['Commercial', 'Narrative', 'Doc'],
-  },
-];
-
 export default function Services() {
   const { services } = useServices();
 
-  const displayServices = services.length > 0 ? services : PLACEHOLDER_SERVICES;
+  const displayServices = services;
 
   const getIcon = (iconKey) => {
     const Icon = ICON_MAP[iconKey] || FiStar;

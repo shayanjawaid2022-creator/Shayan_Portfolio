@@ -21,7 +21,7 @@ export default function Settings() {
       toast.success('Password updated!');
       setPwForm({ current: '', next: '', confirm: '' });
     } catch (err) {
-      toast.error(err.message.includes('wrong-password') ? 'Current password is incorrect' : 'Password change failed');
+      toast.error(err.code === 'auth/wrong-password' ? 'Current password is incorrect' : 'Password change failed');
     } finally {
       setSavingPw(false);
     }
@@ -36,7 +36,7 @@ export default function Settings() {
       toast.success('Email updated! Please log in again.');
       setEmailForm({ current: '', newEmail: '' });
     } catch (err) {
-      toast.error(err.message.includes('wrong-password') ? 'Current password is incorrect' : 'Email change failed');
+      toast.error(err.code === 'auth/wrong-password' ? 'Current password is incorrect' : 'Email change failed');
     } finally {
       setSavingEmail(false);
     }

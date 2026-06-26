@@ -6,12 +6,19 @@ import { useProfile } from '../hooks/useProfile';
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isMobile, setIsMobile] = useState(window.innerWidth < 1024);
   const { profile } = useProfile();
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 30);
     window.addEventListener('scroll', handler);
     return () => window.removeEventListener('scroll', handler);
+  }, []);
+
+  useEffect(() => {
+    const handler = () => setIsMobile(window.innerWidth < 1024);
+    window.addEventListener('resize', handler);
+    return () => window.removeEventListener('resize', handler);
   }, []);
 
   const nameParts = (profile?.name || 'Shayan Jawaid').split(' ');
@@ -43,7 +50,7 @@ export default function Navbar() {
           </div>
 
           <div className="navbar__right">
-            <a href="#contact" className="btn btn-gold" style={{ display: window.innerWidth < 1024 ? 'none' : 'inline-flex' }}>
+            <a href="#contact" className="btn btn-gold" style={{ display: isMobile ? 'none' : 'inline-flex' }}>
               Hire Me
             </a>
             <button
